@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kembali ke ScholarStudio</title>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;">
+  <h3>Login Zotero berhasil</h3>
+  <p>Mengalihkan kembali ke ScholarStudio...</p>
+  <a id="back" href="#" style="display:inline-block;padding:12px 20px;background:#1976d2;color:#fff;text-decoration:none;border-radius:6px;">
+    Buka ScholarStudio
+  </a>
+  <script>
+    const target = "scholarstudio://zotero-callback" + window.location.search;
+    document.getElementById("back").href = target;
+    window.location.href = target;
+  </script>
+</body>
+</html>
