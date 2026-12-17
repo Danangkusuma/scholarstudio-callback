@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Kembali ke ScholarStudio</title>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px;">
-  <h3>Login Zotero berhasil</h3>
-  <p>Mengalihkan kembali ke ScholarStudio...</p>
-  <a id="back" href="#" style="display:inline-block;padding:12px 20px;background:#1976d2;color:#fff;text-decoration:none;border-radius:6px;">
+<body style="font-family:sans-serif;text-align:center;padding:40px 20px;">
+  <h3>Login Zotero Selesai</h3>
+  <p>Tekan tombol di bawah untuk kembali ke aplikasi:</p>
+
+  <a id="btnIntent" href="#" style="display:inline-block;padding:14px 22px;background:#1976d2;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;margin:10px 0;">
     Buka ScholarStudio
   </a>
+
+  <p style="font-size:12px;color:#666;margin-top:24px;word-break:break-all;">
+    Debug query: <span id="dbg">-</span>
+  </p>
+
   <script>
-    const target = "scholarstudio://zotero-callback" + window.location.search;
-    document.getElementById("back").href = target;
-    window.location.href = target;
+    const q = window.location.search || "";
+    document.getElementById("dbg").textContent = q || "(kosong)";
+    const intentUrl = "intent://zotero-callback" + q + "#Intent;scheme=scholarstudio;package=com.dpedia.journalfinder;end";
+    document.getElementById("btnIntent").href = intentUrl;
   </script>
 </body>
 </html>
