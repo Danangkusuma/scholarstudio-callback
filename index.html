@@ -7,10 +7,14 @@
 </head>
 <body style="font-family:sans-serif;text-align:center;padding:40px 20px;">
   <h3>Login Zotero Selesai</h3>
-  <p>Tekan tombol di bawah untuk kembali ke aplikasi:</p>
+  <p>Coba tombol pertama. Jika tidak merespons, tekan tombol kedua:</p>
 
-  <a id="btnIntent" href="#" style="display:inline-block;padding:14px 22px;background:#1976d2;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;margin:10px 0;">
-    Buka ScholarStudio
+  <a id="btnScheme" href="#" style="display:inline-block;padding:14px 22px;background:#1976d2;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;margin:8px;">
+    Buka ScholarStudio (Langsung)
+  </a>
+  <br />
+  <a id="btnIntent" href="#" style="display:inline-block;padding:12px 20px;background:#455a64;color:#fff;text-decoration:none;border-radius:8px;margin:8px;">
+    Buka ScholarStudio (Intent)
   </a>
 
   <p style="font-size:12px;color:#666;margin-top:24px;word-break:break-all;">
@@ -20,8 +24,8 @@
   <script>
     const q = window.location.search || "";
     document.getElementById("dbg").textContent = q || "(kosong)";
-    const intentUrl = "intent://zotero-callback" + q + "#Intent;scheme=scholarstudio;package=com.dpedia.journalfinder;end";
-    document.getElementById("btnIntent").href = intentUrl;
+    document.getElementById("btnScheme").href = "scholarstudio://zotero-callback" + q;
+    document.getElementById("btnIntent").href = "intent://zotero-callback" + q + "#Intent;scheme=scholarstudio;package=com.dpedia.journalfinder;end";
   </script>
 </body>
 </html>
